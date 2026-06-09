@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Davidson County Summer Camps 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; color: #1a2340; }
+  header {
+    background: linear-gradient(135deg, #1F3864 0%, #2d5aa0 100%);
+    color: white; padding: 24px 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  header .emoji { font-size: 2rem; }
+  header h1 { font-size: 1.5rem; font-weight: 700; }
+  header p { font-size: 0.85rem; opacity: 0.8; margin-top: 2px; }
+  .controls {
+    background: white; padding: 16px 32px;
+    border-bottom: 1px solid #dce3ed;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+  }
+  .ctrl-group { display: flex; flex-direction: column; gap: 5px; }
+  .filter-label { font-size: 0.78rem; font-weight: 600; color: #6b7a99; text-transform: uppercase; letter-spacing: 0.04em; }
+  .controls input[type="text"] {
+    padding: 8px 14px; border: 1.5px solid #c5cfe0; border-radius: 8px;
+    font-size: 0.875rem; width: 220px; outline: none;
+  }
+  .controls input[type="text"]:focus { border-color: #2d5aa0; }
+  select { padding: 8px 12px; border: 1.5px solid #c5cfe0; border-radius: 8px; font-size: 0.875rem; background: white; outline: none; cursor: pointer; }
+  select:focus { border-color: #2d5aa0; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn-filter {
+    padding: 6px 14px; border-radius: 20px; border: 1.5px solid #c5cfe0;
+    background: white; font-size: 0.8rem; cursor: pointer; font-weight: 500;
+    transition: all 0.15s; color: #3a4a6b;
+  }
+  .btn-filter:hover { border-color: #2d5aa0; color: #2d5aa0; }
+  .btn-filter.active { background: #1F3864; color: white; border-color: #1F3864; }
+  .btn-reset { padding: 8px 16px; background: #f0f4f8; border: 1.5px solid #c5cfe0; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-weight: 600; color: #6b7a99; }
+  .btn-reset:hover { background: #e2e8f0; color: #3a4a6b; }
+  .stats-bar { padding: 10px 32px; background: #f7f9fc; border-bottom: 1px solid #dce3ed; font-size: 0.82rem; color: #6b7a99; }
+  .stats-bar strong { color: #1F3864; font-size: 1rem; }
+  .table-wrap { padding: 20px 32px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); min-width: 1100px; }
+  thead th { background: #1F3864; color: white; padding: 13px 12px; text-align: left; font-size: 0.79rem; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; }
+  tbody tr { border-bottom: 1px solid #edf0f7; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f4f7fd; }
+  td { padding: 11px 12px; font-size: 0.82rem; vertical-align: top; line-height: 1.45; }
+  .cat-badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 0.73rem; font-weight: 600; white-space: nowrap; }
+  .cat-Private { background: #dbeafe; color: #1e40af; }
+  .cat-Nature { background: #dcfce7; color: #166534; }
+  .cat-STEM { background: #fce7f3; color: #9d174d; }
+  .cat-Sports { background: #ffedd5; color: #9a3412; }
+  .cat-Arts { background: #ede9fe; color: #6d28d9; }
+  .cat-Community { background: #fef9c3; color: #854d0e; }
+  .camp-name { font-weight: 600; color: #1F3864; }
+  .cost { font-weight: 600; color: #166534; }
+  .reg-tag { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 0.74rem; font-weight: 600; }
+  .reg-open { background: #dcfce7; color: #166534; }
+  .reg-check { background: #f3f4f6; color: #6b7280; }
+  .reg-fills-fast { background: #fee2e2; color: #991b1b; }
+  .reg-detail { font-size: 0.74rem; color: #555; margin-top: 3px; display: block; line-height: 1.4; }
+  .prereq-tag { display: inline-block; padding: 2px 8px; background: #fef3c7; color: #92400e; border-radius: 8px; font-size: 0.71rem; font-weight: 600; }
+  .no-prereq { color: #aab; font-style: italic; font-size: 0.76rem; }
+  .location-link { font-size: 0.78rem; color: #2d5aa0; text-decoration: none; display: block; }
+  .location-link:hover { text-decoration: underline; }
+  .neighborhood { font-size: 0.72rem; color: #888; margin-top: 2px; display: block; }
+  .empty-state { text-align: center; padding: 60px 20px; color: #9aa; font-size: 0.95rem; }
+  .empty-state .big { font-size: 2.5rem; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="emoji">☀️</div>
+  <div>
+    <h1>Davidson County Summer Camps 2026</h1>
+    <p>24 camps · Sort, filter, and search to find the right fit</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="ctrl-group">
+    <span class="filter-label">Search</span>
+    <input type="text" id="searchInput" placeholder="Camp name, neighborhood…" oninput="applyFilters()">
+  </div>
+  <div class="ctrl-group">
+    <span class="filter-label">Category</span>
+    <div class="btn-group">
+      <button class="btn-filter active" onclick="setCat(this,'')">All</button>
+      <button class="btn-filter" onclick="setCat(this,'Private School')">🎓 Private School</button>
+      <button class="btn-filter" onclick="setCat(this,'Nature & Outdoor')">🌿 Nature</button>
+      <button class="btn-filter" onclick="setCat(this,'Science & STEM')">🔬 STEM</button>
+      <button class="btn-filter" onclick="setCat(this,'Sports & Athletics')">⚽ Sports</button>
+      <button class="btn-filter" onclick="setCat(this,'Arts & Creative')">🎨 Arts</button>
+      <button class="btn-filter" onclick="setCat(this,'Community & Faith')">🏘️ Community</button>
+    </div>
+  </div>
+  <div class="ctrl-group">
+    <span class="filter-label">Sort by</span>
+    <select id="sortSelect" onchange="applyFilters()">
+      <option value="name">Name (A–Z)</option>
+      <option value="cost_asc">Cost (Low → High)</option>
+      <option value="cost_desc">Cost (High → Low)</option>
+      <option value="reg_asc">Reg. Opened (Earliest first)</option>
+      <option value="neighborhood">Neighborhood (A–Z)</option>
+      <option value="category">Category</option>
+    </select>
+  </div>
+  <button class="btn-reset" onclick="resetAll()">↺ Reset</button>
+</div>
+
+<div class="stats-bar">
+  Showing <strong id="countShown">24</strong> of 24 camps
+</div>
+
+<div class="table-wrap">
+  <table id="mainTable">
+    <thead>
+      <tr>
+        <th style="width:14%">Camp Name</th>
+        <th style="width:9%">Category</th>
+        <th style="width:14%">Theme / Focus</th>
+        <th style="width:9%">Dates 2026</th>
+        <th style="width:9%">Weekly Hours</th>
+        <th style="width:8%">Approx. Weekly Cost</th>
+        <th style="width:13%">Registration Opened</th>
+        <th style="width:12%">Location</th>
+        <th style="width:12%">Prerequisites / Notes</th>
+      </tr>
+    </thead>
+    <tbody id="campTable"></tbody>
+  </table>
+  <div id="emptyState" class="empty-state" style="display:none">
+    <div class="big">🔍</div>
+    No camps match your filters.
+  </div>
+</div>
+
+<script>
+const camps = [
+  // PRIVATE SCHOOL
+  { name:"Harpeth Hall", cat:"Private School", catKey:"Private",
+    theme:"Arts, enrichment, STEM, sports; Camp Honeybear, LEGO Robotics, tennis, lacrosse",
+    dates:"May 26 – Jul 24", hours:"Half-day 9am–12pm or full-day 9am–3pm",
+    cost:"$175–$400+/wk", costNum:175,
+    regTag:"fills-fast", regOpened:"Mid-January 2026", regDetail:"Popular sessions fill within days", regSort:1,
+    address:"3801 Hobbs Rd", neighborhood:"Belle Meade",
+    mapsUrl:"https://maps.google.com/?q=3801+Hobbs+Rd+Nashville+TN+37215",
+    prereq:"Girls-only for most; some STEM open to all" },
+
+  { name:"Montgomery Bell Academy (MBA)", cat:"Private School", catKey:"Private",
+    theme:"All-Sports, LEGO engineering, robotics, Cardboard Land, video game design, academic prep",
+    dates:"May 26 – Jul 24", hours:"Full-day 9am–3pm; AfterCare 3–5pm extra",
+    cost:"$275–$375+/wk", costNum:275,
+    regTag:"open", regOpened:"January 2026 (sports/enrichment); Academic Prep opens March 1", regDetail:"Cancellations before May 1 get full refund minus $30", regSort:1,
+    address:"4001 Harding Pike", neighborhood:"Belle Meade",
+    mapsUrl:"https://maps.google.com/?q=4001+Harding+Pike+Nashville+TN+37205",
+    prereq:"Open to boys & girls ages 4+" },
+
+  { name:"University School of Nashville (USN)", cat:"Private School", catKey:"Private",
+    theme:"Arts, science, cooking, sports; 150+ sessions across grades K–12",
+    dates:"Jun 1 – Jul 31", hours:"Half-day 9–11:30am; full-day 9am–3pm",
+    cost:"Half-day ~$250; full-day ~$500/wk", costNum:250,
+    regTag:"open", regOpened:"January 5, 2026 at noon", regDetail:"Rolling until sessions fill", regSort:1,
+    address:"2000 Edgehill Ave", neighborhood:"Edgehill / Midtown",
+    mapsUrl:"https://maps.google.com/?q=2000+Edgehill+Ave+Nashville+TN+37212",
+    prereq:"Open to all; no enrollment required" },
+
+  { name:"Ensworth School", cat:"Private School", catKey:"Private",
+    theme:"Music, art, sports, cooking, nature; 140+ camps for grades K–12",
+    dates:"Jun – Jul", hours:"Half-day or full-day; varies by program",
+    cost:"$225–$750/wk", costNum:225,
+    regTag:"open", regOpened:"January 7, 2026 at 10am CT", regDetail:"Popular sessions fill within days", regSort:1,
+    address:"211 Ensworth Ave", neighborhood:"West Nashville",
+    mapsUrl:"https://maps.google.com/?q=211+Ensworth+Ave+Nashville+TN+37205",
+    prereq:"Open to all; before/after care available" },
+
+  { name:"Franklin Road Academy (FRA)", cat:"Private School", catKey:"Private",
+    theme:"Sports, arts, enrichment, STEM",
+    dates:"Summer 2026", hours:"9am–3pm typical; before/after care available",
+    cost:"$250–$400/wk est.", costNum:250,
+    regTag:"check", regOpened:"Check site — typically opens Jan–Feb", regDetail:"", regSort:99,
+    address:"4700 Franklin Rd", neighborhood:"Forest Hills",
+    mapsUrl:"https://maps.google.com/?q=4700+Franklin+Rd+Nashville+TN+37220",
+    prereq:"Open to all" },
+
+  // NATURE & OUTDOOR
+  { name:"Nashville Zoo Camp", cat:"Nature & Outdoor", catKey:"Nature",
+    theme:"Animal science, conservation, wildlife habitats; grades K–12",
+    dates:"Jun 8 – Aug 7", hours:"9am–3pm; before-care 7:30am, after-care to 5:30pm",
+    cost:"$325–$425/wk", costNum:325,
+    regTag:"fills-fast", regOpened:"December 2025 / early January 2026", regDetail:"Some age groups sold out by mid-2026", regSort:12,
+    address:"3777 Nolensville Pike", neighborhood:"South Nashville",
+    mapsUrl:"https://maps.google.com/?q=3777+Nolensville+Pike+Nashville+TN+37211",
+    prereq:"Scholarships available; member discount" },
+
+  { name:"Cheekwood Estate Camp", cat:"Nature & Outdoor", catKey:"Nature",
+    theme:"Botanical art, nature, horticulture; ages 4–15",
+    dates:"Jun – Aug", hours:"Half-day 9am–12pm; full-day to 3pm",
+    cost:"~$152–$450/wk", costNum:152,
+    regTag:"open", regOpened:"Early Feb 2026 (members); mid-Feb 2026 (public)", regDetail:"Rolling until sessions fill", regSort:2,
+    address:"1200 Forrest Park Dr", neighborhood:"Belle Meade",
+    mapsUrl:"https://maps.google.com/?q=1200+Forrest+Park+Dr+Nashville+TN+37205",
+    prereq:"Member discount available" },
+
+  { name:"A New Leaf Garden Camp", cat:"Nature & Outdoor", catKey:"Nature",
+    theme:"Gardening, ecology, farm-to-table cooking",
+    dates:"Summer 2026", hours:"Morning half-days typical",
+    cost:"Check site for pricing", costNum:150,
+    regTag:"check", regOpened:"Check site for exact date", regDetail:"", regSort:99,
+    address:"Multiple Nashville locations", neighborhood:"Various",
+    mapsUrl:"https://maps.google.com/?q=A+New+Leaf+Nashville+TN",
+    prereq:"None" },
+
+  { name:"Camp Marymount", cat:"Nature & Outdoor", catKey:"Nature",
+    theme:"Overnight: swimming, hiking, adventure, archery",
+    dates:"Jun – Aug", hours:"Overnight (weekly sessions)",
+    cost:"Varies (overnight rates)", costNum:500,
+    regTag:"check", regOpened:"Check site for exact date", regDetail:"", regSort:99,
+    address:"Grundy County, TN (outside Davidson Co.)", neighborhood:"Grundy County",
+    mapsUrl:"https://maps.google.com/?q=Camp+Marymount+Grundy+County+TN",
+    prereq:"Girls; Catholic faith-based" },
+
+  // SCIENCE & STEM
+  { name:"Adventure Science Center", cat:"Science & STEM", catKey:"STEM",
+    theme:"Science, engineering, space, hands-on experiments; weekly themes",
+    dates:"Jun 8 – Aug 7", hours:"9am–3:30pm; before/after care available",
+    cost:"$349–$475/wk (member); $399–$475/wk (non-member)", costNum:399,
+    regTag:"fills-fast", regOpened:"Late January 2026 (general public)", regDetail:"Registration closed May 8, 2026 — fully booked", regSort:1,
+    address:"800 Fort Negley Blvd", neighborhood:"Wedgewood-Houston",
+    mapsUrl:"https://maps.google.com/?q=800+Fort+Negley+Blvd+Nashville+TN+37203",
+    prereq:"Rising 1st–8th grade" },
+
+  { name:"Nashville Gymnastics Training Center (NGTC)", cat:"Science & STEM", catKey:"STEM",
+    theme:"Gymnastics, tumbling, ninja & parkour; ages 3+",
+    dates:"Jun – Jul", hours:"Half-day or full-day sessions",
+    cost:"$300/wk members; +$65 non-member fee", costNum:300,
+    regTag:"open", regOpened:"Feb 4, 2026 (members); Feb 11, 2026 (public)", regDetail:"Rolling until sessions fill", regSort:2,
+    address:"5721 Uptain Rd", neighborhood:"Antioch",
+    mapsUrl:"https://maps.google.com/?q=Nashville+Gymnastics+Training+Center+Nashville+TN",
+    prereq:"Ages 3+ (Minis), 5+ (gymnastics/ninja)" },
+
+  { name:"iD Tech Camps (Vanderbilt)", cat:"Science & STEM", catKey:"STEM",
+    theme:"Coding, game design, robotics, AI, app development",
+    dates:"Summer 2026", hours:"9am–4pm (commuter) or residential",
+    cost:"$999–$1,299+/wk", costNum:999,
+    regTag:"open", regOpened:"Fall 2025 — open year-round", regDetail:"Rolling enrollment; register early for preferred dates", regSort:10,
+    address:"Vanderbilt University campus", neighborhood:"Midtown / Hillsboro Village",
+    mapsUrl:"https://maps.google.com/?q=Vanderbilt+University+Nashville+TN+37235",
+    prereq:"Ages 7–17; residential or commuter options" },
+
+  { name:"Vanderbilt Youth Programs", cat:"Science & STEM", catKey:"STEM",
+    theme:"STEM, leadership, academic enrichment, college prep",
+    dates:"Summer 2026", hours:"Varies by program",
+    cost:"Varies (some free/subsidized)", costNum:0,
+    regTag:"check", regOpened:"Varies by program — check site", regDetail:"Some programs have spring deadlines", regSort:99,
+    address:"Vanderbilt University campus", neighborhood:"Midtown / Hillsboro Village",
+    mapsUrl:"https://maps.google.com/?q=Vanderbilt+University+Nashville+TN+37235",
+    prereq:"Varies; some programs prioritize underrepresented youth" },
+
+  // SPORTS & ATHLETICS
+  { name:"Soccer Shots Nashville", cat:"Sports & Athletics", catKey:"Sports",
+    theme:"Soccer skills, teamwork, character development",
+    dates:"Spring–Summer", hours:"Short sessions (1–2 hrs)",
+    cost:"~$120–$200/program", costNum:120,
+    regTag:"open", regOpened:"Rolling — open year-round", regDetail:"Register anytime for next available session", regSort:0,
+    address:"Multiple Nashville-area parks", neighborhood:"Various",
+    mapsUrl:"https://maps.google.com/?q=Soccer+Shots+Nashville+TN",
+    prereq:"Ages 2–8" },
+
+  { name:"Bellevue Sports Complex Camps", cat:"Sports & Athletics", catKey:"Sports",
+    theme:"Multi-sport, swimming, team games",
+    dates:"Summer 2026", hours:"Full-day 8am–5pm",
+    cost:"~$175–$250/wk", costNum:175,
+    regTag:"check", regOpened:"Check site — typically opens Feb–Mar", regDetail:"", regSort:99,
+    address:"8403 Highway 70 S", neighborhood:"Bellevue",
+    mapsUrl:"https://maps.google.com/?q=8403+Highway+70+S+Nashville+TN+37221",
+    prereq:"None" },
+
+  { name:"Nike Sports Camps (Nashville)", cat:"Sports & Athletics", catKey:"Sports",
+    theme:"Basketball, tennis, volleyball, soccer, golf across multiple venues",
+    dates:"May 25 – Jul 25", hours:"Varies by sport",
+    cost:"Varies by sport/venue", costNum:200,
+    regTag:"open", regOpened:"March 9, 2026", regDetail:"Multiple venues; rolling until sessions fill", regSort:3,
+    address:"CPA, Davidson Academy, Lipscomb Univ., Currey Ingram, Franklin Bridge Golf", neighborhood:"Multiple Nashville venues",
+    mapsUrl:"https://maps.google.com/?q=Christ+Presbyterian+Academy+Nashville+TN",
+    prereq:"Age requirements vary by sport" },
+
+  { name:"Nashville Predators Hockey Camp", cat:"Sports & Athletics", catKey:"Sports",
+    theme:"Hockey skills, on-ice training, team building",
+    dates:"Summer 2026", hours:"Morning sessions typical",
+    cost:"$350–$500/wk est.", costNum:350,
+    regTag:"check", regOpened:"Check site for exact date", regDetail:"", regSort:99,
+    address:"Ford Ice Center, 4101 Charlotte Ave", neighborhood:"Sylvan Park",
+    mapsUrl:"https://maps.google.com/?q=Ford+Ice+Center+4101+Charlotte+Ave+Nashville+TN+37209",
+    prereq:"Beginner to advanced; equipment required" },
+
+  // ARTS & CREATIVE
+  { name:"TPAC / Centennial Theater Academy", cat:"Arts & Creative", catKey:"Arts",
+    theme:"Musical theater, dance, voice, performance",
+    dates:"Jun 8–12, Jul 6–10, Jul 20–24", hours:"9am–3pm",
+    cost:"$350–$500/wk", costNum:350,
+    regTag:"open", regOpened:"Open — call 615-880-2787 ext. 0", regDetail:"Rolling until sessions fill", regSort:0,
+    address:"2301 Rosa L. Parks Blvd (Looby Theater)", neighborhood:"North Nashville",
+    mapsUrl:"https://maps.google.com/?q=2301+Rosa+L+Parks+Blvd+Nashville+TN+37228",
+    prereq:"Audition required for intensive tracks" },
+
+  { name:"Little Art House", cat:"Arts & Creative", catKey:"Arts",
+    theme:"Visual arts, drawing, painting, mixed media",
+    dates:"Summer 2026", hours:"Morning half-days typical",
+    cost:"Check site for pricing", costNum:150,
+    regTag:"check", regOpened:"Check site for exact date", regDetail:"", regSort:99,
+    address:"Sylvan Park, Hillsboro Village & East Nashville", neighborhood:"Multiple locations",
+    mapsUrl:"https://maps.google.com/?q=Little+Art+House+Nashville+TN",
+    prereq:"None" },
+
+  { name:"School of Nashville Ballet Summer Camp", cat:"Arts & Creative", catKey:"Arts",
+    theme:"Ballet technique, choreography, arts & crafts; themed weekly camps",
+    dates:"Jun 1 – Jul 17", hours:"Half-day; ends with family performance",
+    cost:"$300/wk", costNum:300,
+    regTag:"open", regOpened:"February 17, 2026", regDetail:"Rolling until sessions fill", regSort:2,
+    address:"3630 Redmon St", neighborhood:"West Nashville",
+    mapsUrl:"https://maps.google.com/?q=3630+Redmon+St+Nashville+TN+37209",
+    prereq:"Ages 3–9; age req. must be met by Jun 1" },
+
+  { name:"Watkins College Art Camp (Belmont)", cat:"Arts & Creative", catKey:"Arts",
+    theme:"Drawing, painting, ceramics, digital art; ages 6–18",
+    dates:"Jun 8 – Jul 17", hours:"9am–3pm",
+    cost:"$410–$1,500/wk", costNum:410,
+    regTag:"open", regOpened:"January 7–16, 2026 (varies by program)", regDetail:"Rolling enrollment", regSort:1,
+    address:"1900 Belmont Blvd", neighborhood:"Belmont / Hillsboro Village",
+    mapsUrl:"https://maps.google.com/?q=1900+Belmont+Blvd+Nashville+TN+37212",
+    prereq:"None; some age minimums by program" },
+
+  // COMMUNITY & FAITH
+  { name:"Gordon JCC Camp Micah", cat:"Community & Faith", catKey:"Community",
+    theme:"Swim, sports, arts, overnight options; Jewish cultural programming",
+    dates:"Jun 8 – Aug 7", hours:"7:30am–5:30pm (extended care)",
+    cost:"$300–$500/wk", costNum:300,
+    regTag:"open", regOpened:"Early 2026 — rolling enrollment", regDetail:"Spots limited; register early", regSort:2,
+    address:"801 Percy Warner Blvd", neighborhood:"Belle Meade",
+    mapsUrl:"https://maps.google.com/?q=801+Percy+Warner+Blvd+Nashville+TN+37205",
+    prereq:"Open to all faiths" },
+
+  { name:"Camp Davis", cat:"Community & Faith", catKey:"Community",
+    theme:"General enrichment, swimming, adventure park, small groups",
+    dates:"Summer 2026", hours:"Full-day",
+    cost:"Varies", costNum:200,
+    regTag:"check", regOpened:"Check site for exact date", regDetail:"", regSort:99,
+    address:"Check site for location", neighborhood:"Nashville area",
+    mapsUrl:"https://maps.google.com/?q=Camp+Davis+Nashville+TN",
+    prereq:"Faith-affiliated; check site" },
+
+  { name:"Camp Overbrook (Overbrook Catholic)", cat:"Community & Faith", catKey:"Community",
+    theme:"General enrichment, small groups",
+    dates:"Summer 2026", hours:"7:30am–5pm (extended care)",
+    cost:"Varies", costNum:200,
+    regTag:"check", regOpened:"Check site for exact date", regDetail:"", regSort:99,
+    address:"4210 Harding Pike", neighborhood:"Belle Meade",
+    mapsUrl:"https://maps.google.com/?q=4210+Harding+Pike+Nashville+TN+37205",
+    prereq:"Catholic faith-based; open to community" },
+
+  { name:"YMCA Summer Adventure Camp", cat:"Community & Faith", catKey:"Community",
+    theme:"Hands-on learning, teamwork, sports, play",
+    dates:"Jun 29 – Jul 31", hours:"6:30am–6pm (before/after care included)",
+    cost:"$140/wk", costNum:140,
+    regTag:"open", regOpened:"Rolling — open enrollment", regDetail:"Most affordable option in the area", regSort:0,
+    address:"Multiple YMCA locations across Davidson Co.", neighborhood:"Multiple locations",
+    mapsUrl:"https://maps.google.com/?q=YMCA+of+Middle+Tennessee+Nashville",
+    prereq:"None" },
+];
+
+let activeCat = '';
+
+function setCat(btn, cat) {
+  document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat = cat;
+  applyFilters();
+}
+
+function applyFilters() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const sort = document.getElementById('sortSelect').value;
+
+  let filtered = camps.filter(c => {
+    const matchCat = !activeCat || c.cat === activeCat;
+    const matchSearch = !search ||
+      c.name.toLowerCase().includes(search) ||
+      c.theme.toLowerCase().includes(search) ||
+      c.cat.toLowerCase().includes(search) ||
+      c.neighborhood.toLowerCase().includes(search) ||
+      c.address.toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+
+  filtered.sort((a, b) => {
+    if (sort === 'name') return a.name.localeCompare(b.name);
+    if (sort === 'cost_asc') return a.costNum - b.costNum;
+    if (sort === 'cost_desc') return b.costNum - a.costNum;
+    if (sort === 'reg_asc') return a.regSort - b.regSort || a.name.localeCompare(b.name);
+    if (sort === 'neighborhood') return a.neighborhood.localeCompare(b.neighborhood);
+    if (sort === 'category') return a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name);
+    return 0;
+  });
+
+  renderTable(filtered);
+  document.getElementById('countShown').textContent = filtered.length;
+  document.getElementById('emptyState').style.display = filtered.length === 0 ? 'block' : 'none';
+  document.getElementById('mainTable').style.display = filtered.length === 0 ? 'none' : '';
+}
+
+const tagMap = {
+  'open':       ['reg-open',       '✅ Open'],
+  'fills-fast': ['reg-fills-fast', '⚡ Fills Fast'],
+  'check':      ['reg-check',      '🔗 Check Site'],
+};
+
+function renderTable(data) {
+  const tbody = document.getElementById('campTable');
+  tbody.innerHTML = '';
+  data.forEach(c => {
+    const [cls, label] = tagMap[c.regTag] || tagMap['check'];
+    const prereqHTML = c.prereq && c.prereq !== 'None'
+      ? `<span class="prereq-tag">⚠ ${c.prereq}</span>`
+      : `<span class="no-prereq">None</span>`;
+    tbody.innerHTML += `
+      <tr>
+        <td><span class="camp-name">${c.name}</span></td>
+        <td><span class="cat-badge cat-${c.catKey}">${c.cat}</span></td>
+        <td>${c.theme}</td>
+        <td>${c.dates}</td>
+        <td>${c.hours}</td>
+        <td class="cost">${c.cost}</td>
+        <td>
+          <span class="reg-tag ${cls}">${label}</span>
+          <span class="reg-detail">${c.regOpened}</span>
+          ${c.regDetail ? `<span class="reg-detail" style="color:#888">${c.regDetail}</span>` : ''}
+        </td>
+        <td>
+          <a class="location-link" href="${c.mapsUrl}" target="_blank">📍 ${c.address}</a>
+          <span class="neighborhood">${c.neighborhood}</span>
+        </td>
+        <td>${prereqHTML}</td>
+      </tr>`;
+  });
+}
+
+function resetAll() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('sortSelect').value = 'name';
+  activeCat = '';
+  document.querySelectorAll('.btn-filter').forEach((b,i) => b.classList.toggle('active', i===0));
+  applyFilters();
+}
+
+applyFilters();
+</script>
+</body>
+</html>
